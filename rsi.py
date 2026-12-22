@@ -1,8 +1,12 @@
+import os
+
 from evaluator import evaluate
 from forgetcode_rsi import (
     Research, LocalRuntime, LocalStateBackend,
 )
 from ranker import train
+# Default for this run; an explicit CODEX_MODEL can override it.
+os.environ.setdefault("CODEX_MODEL", "gpt-6.1-sol")
 
 research = Research(
     name="ranker-demo",
