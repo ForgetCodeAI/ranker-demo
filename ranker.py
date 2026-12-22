@@ -1,8 +1,5 @@
-"""Reproducible XGBoost learning-to-rank baseline."""
-
-import numpy as np
 from xgboost import XGBRanker
-
+import numpy as np
 
 def make_data():
   """Generate 100 queries with 10 documents each and graded relevance."""
@@ -15,6 +12,7 @@ def make_data():
   relevance = np.minimum(within_query // 3, 3).ravel()
   return qid, features, relevance
 
+
 def train():
   """Fit on 80 complete queries, reserving 20 queries for evaluation."""
   qid, features, relevance = make_data()
@@ -23,19 +21,7 @@ def train():
   model.fit(features[train_rows], relevance[train_rows], qid=qid[train_rows])
   return model
 
-def evaluate(model):
-  """Mean NDCG@10 on the held-out queries."""
-  qid, features, relevance = make_data()
-  test_rows = qid >= 80
-  scores = model.predict(features[test_rows]).reshape(20, 10)
-  grades = relevance[test_rows].reshape(20, 10)
-  discount = 1.0 / np.log2(np.arange(2, 12))
-  order = np.argsort(-scores, axis=1)
-  ideal = np.argsort(-grades, axis=1)
-  dcg = ((2 ** np.take_along_axis(grades, order, axis=1) - 1) * discount).sum(axis=1)
-  idcg = ((2 ** np.take_along_axis(grades, ideal, axis=1) - 1) * discount).sum(axis=1)
-  return {"ndcg_at_10": float(np.mean(dcg / idcg))}
 
 if __name__ == "__main__":
-  print(evaluate(train()))
-  
+    from evaluator import evaluate
+    print(evaluate(train()))
