@@ -15,7 +15,7 @@ research = Research(
     metric="ndcg_at_10",
     # editable_dir="candidate/src",
 
-    # Local client: codex, claude or gemini.
+    # Codex proposes changes on this machine.
     agent_runtime=LocalRuntime(agent="codex"),
     # Train and evaluate models locally.
     execution_runtime=LocalRuntime(),
